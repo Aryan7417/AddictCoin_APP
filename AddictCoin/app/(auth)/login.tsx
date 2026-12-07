@@ -113,7 +113,7 @@ export default function LoginScreen() {
         {/* Frosted card: image around it stays visible, text inside is always readable */}
         <View
           style={{
-            backgroundColor: 'rgba(255,255,255,0.93)',
+            backgroundColor: 'rgba(255,255,255,0.63)',
             borderRadius: radius.lg + 6,
             padding: 22,
             shadowColor: '#2A1B6B',

@@ -1,36 +1,22 @@
-
 import React from 'react';
-import {
-  Text,
-  View,
-  StyleSheet,
-  StatusBar,
-  Image
-} from 'react-native';
+import { Text, View, StyleSheet, StatusBar, Image, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/common/Button';
-import { colors, spacing, typography } from '@/theme';
+import { radius, spacing, typography } from '@/theme';
+import { Header } from '@/components/common/Header';
 
 function WelcomeIllustration() {
   return (
     <View style={styles.illustration}>
-
-      
       <View style={styles.groundShadow} />
 
       <View style={styles.phone}>
         <View style={styles.phoneNotch} />
-
         <View style={styles.checkCircle}>
-          <Ionicons
-            name="checkmark"
-            size={55}
-            color="#6250B8"
-          />
+          <Ionicons name="checkmark" size={55} color="#6250B8" />
         </View>
-
         <View style={styles.phoneLine} />
         <View style={styles.phoneLineSmall} />
         <View style={styles.phoneBottomLine} />
@@ -39,28 +25,9 @@ function WelcomeIllustration() {
       {/* Plant */}
       <View style={styles.plant}>
         <View style={styles.stem} />
-
-        <Ionicons
-          name="leaf"
-          size={32}
-          color="#B8DCA9"
-          style={styles.leafOne}
-        />
-
-        <Ionicons
-          name="leaf"
-          size={30}
-          color="#B8DCA9"
-          style={styles.leafTwo}
-        />
-
-        <Ionicons
-          name="leaf"
-          size={28}
-          color="#B8DCA9"
-          style={styles.leafThree}
-        />
-
+        <Ionicons name="leaf" size={32} color="#B8DCA9" style={styles.leafOne} />
+        <Ionicons name="leaf" size={30} color="#B8DCA9" style={styles.leafTwo} />
+        <Ionicons name="leaf" size={28} color="#B8DCA9" style={styles.leafThree} />
         <View style={styles.pot}>
           <View style={styles.potLine} />
         </View>
@@ -77,126 +44,81 @@ function WelcomeIllustration() {
         <View style={styles.coin} />
         <View style={styles.coin} />
       </View>
-
     </View>
   );
 }
 
 export default function WelcomeScreen() {
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar
-        barStyle="dark-content"
-        backgroundColor="#F7F7FC"
-      />
-
-      {/* Logo */}
-
-<View style={styles.logoContainer}>
-  <Image
-    source={require('../../assets/images/appicon.png')}
-    style={{
-      width: 64,
-      height: 64,
-      resizeMode: 'contain',
-    }}
-  />
-</View>
-      {/* Illustration */}
-      <View style={styles.illustrationContainer}>
-        <WelcomeIllustration />
-      </View>
-
-      {/* Title */}
-      <View style={styles.content}>
-        <Text style={styles.title}>
-          Earn Your{'\n'}Screen Time.
-        </Text>
-
-        <Text style={styles.description}>
-          Build better habits. Earn coins.{'\n'}
-          Spend them on time that matters.
-        </Text>
-      </View>
-
-      {/* Buttons */}
-      <View style={styles.actions}>
-        <Button
-          label="Get Started"
-          onPress={() => router.push('/(auth)/signup')}
-          style={styles.primaryButton}
-        />
-
-        <Button
-          label="Login"
-          variant="outline"
-          onPress={() => router.push('/(auth)/login')}
-          style={styles.secondaryButton}
-        />
-      </View>
-
-      {/* Footer */}
-      <View style={styles.footer}>
-        <View style={styles.footerTop}>
-          <Ionicons
-            name="shield-checkmark-outline"
-            size={19}
-            color="#6250B8"
+    <SafeAreaView style={{ flex: 1 }}>
+      <StatusBar barStyle="dark-content" />
+      <ScrollView contentContainerStyle={{ padding: spacing.lg, paddingBottom: 40 }}>
+        {/* Logo (outside the card, like Header on login) */}
+        {/* <View style={styles.logoContainer}>
+          <Image
+            source={require('../../assets/images/appicon.png')}
+            style={{ width: 64, height: 64, resizeMode: 'contain' }}
           />
+        </View> */}
+        <Header/>
 
-          <Text style={styles.footerHighlight}>
-            Better balance starts with one small habit.
-          </Text>
+        {/* Frosted card: same as login */}
+        <View style={styles.card}>
+          <View style={styles.illustrationContainer}>
+            <WelcomeIllustration />
+          </View>
+
+          <View style={styles.content}>
+            <Text style={styles.title}>Earn Your{'\n'}Screen Time.</Text>
+            <Text style={styles.description}>
+              Build better habits. Earn coins.{'\n'}
+              Spend them on time that matters.
+            </Text>
+          </View>
+
+          <Button label="Get Started" onPress={() => router.push('/(auth)/signup')} />
+          <Button
+            label="Login"
+            variant="outline"
+            onPress={() => router.push('/(auth)/login')}
+            style={{ marginTop: 12 }}
+          />
         </View>
 
-        <Text style={styles.footerText}>
-          Your time. Your choices. Your rewards.
-        </Text>
-      </View>
-
+        {/* Footer outside the card, like the banner on login */}
+        <View style={styles.footer}>
+          <View style={styles.footerTop}>
+            <Ionicons name="shield-checkmark-outline" size={19} color="#6250B8" />
+            <Text style={styles.footerHighlight}>Better balance starts with one small habit.</Text>
+          </View>
+          <Text style={[typography.small, styles.footerText]}>Your time. Your choices. Your rewards.</Text>
+        </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F7F7FC',
-    paddingHorizontal: 24,
-  },
-
   logoContainer: {
     alignItems: 'center',
-    marginTop: 20,
+    marginBottom: 20,
   },
 
-  logo: {
-    width: 64,
-    height: 64,
-    borderRadius: 18,
-    backgroundColor: '#7138F5',
-    alignItems: 'center',
-    justifyContent: 'center',
-    elevation: 5,
-  },
-
-  logoText: {
-    color: '#FFFFFF',
-    fontSize: 34,
-    fontWeight: '900',
-  },
-
-  logoIcon: {
-    position: 'absolute',
-    right: 5,
-    top: 5,
+  // Same look as the card on login / signup / forgot-password
+  card: {
+    backgroundColor: 'rgba(255,255,255,0.93)',
+    borderRadius: radius.lg + 6,
+    padding: 22,
+    shadowColor: '#2A1B6B',
+    shadowOpacity: 0.18,
+    shadowRadius: 20,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 8,
   },
 
   illustrationContainer: {
-    flex: 1,
-    justifyContent: 'center',
     alignItems: 'center',
-    minHeight: 250,
+    marginBottom: 20,
   },
 
   illustration: {
@@ -369,7 +291,7 @@ const styles = StyleSheet.create({
 
   content: {
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: 24,
   },
 
   title: {
@@ -383,33 +305,14 @@ const styles = StyleSheet.create({
   description: {
     fontSize: 14,
     lineHeight: 21,
-    color: '#858397',
+    color: '#4A4666',
     textAlign: 'center',
     marginTop: 12,
   },
 
-  actions: {
-    width: '100%',
-    marginBottom: 8,
-  },
-
-  primaryButton: {
-    height: 56,
-    borderRadius: 16,
-    backgroundColor: '#604AB5',
-  },
-
-  secondaryButton: {
-    height: 56,
-    borderRadius: 16,
-    marginTop: 12,
-    backgroundColor: '#FFFFFF',
-  },
-
   footer: {
     alignItems: 'center',
-    marginTop: 18,
-    marginBottom: 20,
+    marginTop: 20,
   },
 
   footerTop: {
@@ -424,8 +327,7 @@ const styles = StyleSheet.create({
   },
 
   footerText: {
-    fontSize: 12,
-    color: '#858397',
+    color: '#4A4666',
     marginTop: 10,
   },
 });
