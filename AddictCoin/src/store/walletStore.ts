@@ -1,18 +1,18 @@
 import { create } from 'zustand';
 import type { IconName } from '@/components/common/IconBox';
 
-
 export type Txn = { id: string; title: string; sub: string; amount: number; icon: IconName; day: string };
-
 
 type WalletState = {
   balance: number;
   totalEarned: number;
   totalSpent: number;
   transactions: Txn[];
+  addEarning: (title: string, sub: string, amount: number, icon: IconName) => void;
 };
 
-export const useWalletStore = create<WalletState>(() => ({
+// MOCK: baad mein GET /wallet aur GET /wallet/transactions se aayega.
+export const useWalletStore = create<WalletState>((set) => ({
   balance: 1250,
   totalEarned: 2310,
   totalSpent: 1060,
@@ -24,4 +24,13 @@ export const useWalletStore = create<WalletState>(() => ({
     { id: '5', title: 'YouTube', sub: '4 minutes · 07:45', amount: -12, icon: 'arrow-down-outline', day: 'TODAY · 24 AUG' },
     { id: '6', title: 'Daily step goal', sub: '8,000 steps · 19:20', amount: 80, icon: 'footsteps-outline', day: 'YESTERDAY · 23 AUG' },
   ],
+  addEarning: (title, sub, amount, icon) =>
+    set((s) => ({
+      balance: s.balance + amount,
+      totalEarned: s.totalEarned + amount,
+      transactions: [
+        { id: String(Date.now()), title, sub, amount, icon, day: 'TODAY · 24 AUG' },
+        ...s.transactions,
+      ],
+    })),
 }));
