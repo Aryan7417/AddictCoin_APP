@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View,Image  } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { colors } from '@/theme';
@@ -14,9 +14,17 @@ export function Header({ showBack = true }: { showBack?: boolean }) {
       ) : (
         <View />
       )}
-      <View style={styles.logo}>
+      {/* <View style={styles.logo}>
         <Text style={{ color: '#fff', fontWeight: '800', fontSize: 20 }}>A</Text>
+      </View> */}
+
+      <View style={styles.logo}>
+        <Image
+        source={require('../../../assets/images/appicon.png')}
+        />
+
       </View>
+      
     </View>
   );
 }
